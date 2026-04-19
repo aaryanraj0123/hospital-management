@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: hospital-api
+    env: python
+    region: oregon
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: ./scripts/entrypoint.sh
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: hospital-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: APP_ENV
+        value: production
+      - key: DOCS_URL
+        value: /docs
+      - key: CORS_ORIGINS
+        sync: false
+      # Set to "true" on first deploy to auto-seed test data
+      # Change to "false" after first deploy
+      - key: SEED_ON_START
+        value: "true"
+
+databases:
+  - name: hospital-db
+    databaseName: hospital_db
+    plan: free
+    region: oregon

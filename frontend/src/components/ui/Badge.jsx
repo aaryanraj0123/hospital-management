@@ -1,0 +1,2 @@
+const M={booked:'Booked',confirmed:'Confirmed',completed:'Completed',cancelled:'Cancelled',rescheduled:'Rescheduled',pending:'Pending',available:'Available',admin:'Admin',doctor:'Doctor',patient:'Patient'}
+export function Badge({status}){return<span className={`badge b-${status}`}>{M[status]||status}</span>}

@@ -1,0 +1,1 @@
+export function Spinner({lg}){return<div className={`spin${lg?' spin-lg':''}`}/>}

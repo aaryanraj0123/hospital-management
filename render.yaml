@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: hospital-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: hospital-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: DOCS_URL
+        value: /docs
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "60"
+      - key: CORS_ORIGINS
+        value: https://hospital-hms.vercel.app,http://localhost:5173
+      - key: PYTHONPATH
+        value: .
+
+databases:
+  - name: hospital-db
+    plan: free
+    databaseName: hospital_db
+    user: hospital_user
